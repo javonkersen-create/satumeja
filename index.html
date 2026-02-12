@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Satu Meja - Taman Cafe Semi Outdoor</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-green: #1a3e2f;
+            --medium-green: #2c5a47;
+            --light-green: #3d7a5f;
+            --pale-green: #e8f3e9;
+            --yellow: #fdcc7a;
+            --golden: #f9b83a;
+            --cream: #fff9ef;
+            --white: #ffffff;
+            --black: #2a2a2a;
+            --brown: #5e4b3c;
+            --shadow: rgba(26, 62, 47, 0.15);
+            --leaf-shadow: rgba(42, 92, 71, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--cream);
+            color: var(--dark-green);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .logo-text, .section-title {
+            font-family: 'DM Serif Display', serif;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        /* Background Pattern - Daun */
+        .leaf-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        .leaf-pattern i {
+            position: absolute;
+            color: var(--dark-green);
+            font-size: 2rem;
+        }
+
+        .leaf-pattern i:nth-child(1) { top: 10%; left: 5%; transform: rotate(-15deg); }
+        .leaf-pattern i:nth-child(2) { top: 30%; right: 8%; transform: rotate(45deg); }
+        .leaf-pattern i:nth-child(3) { bottom: 20%; left: 12%; transform: rotate(80deg); }
+        .leaf-pattern i:nth-child(4) { bottom: 40%; right: 15%; transform: rotate(-30deg); }
+        .leaf-pattern i:nth-child(5) { top: 70%; left: 20%; transform: rotate(110deg); }
+        .leaf-pattern i:nth-child(6) { top: 15%; right: 25%; transform: rotate(-60deg); }
+
+        /* Header */
+        header {
+            background-color: rgba(26, 62, 47, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: all 0.3s ease;
+            border-bottom: 2px solid var(--yellow);
+        }
+
+        header.scrolled {
+            padding: 15px 0;
+            background-color: var(--dark-green);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50% 50% 50% 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-green);
+            font-size: 1.8rem;
+        }
+
+        .logo-icon img {
+            width: 60px;    
+        }
+
+        .logo:hover .logo-icon {
+            transform: rotate(0deg);
+        }
+
+        .logo-text {
+            color: var(--cream);
+        }
+
+        .logo-text h1 {
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+            color: var(--yellow);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo-text p {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.9rem;
+            color: var(--pale-green);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            position: relative;
+            padding: 5px 0;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--yellow);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--yellow);
+        }
+
+        .nav-links a:hover:after, .nav-links a.active:after {
+            width: 100%;
+        }
+
+        /* Hero Section - Semi Outdoor */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(26, 62, 47, 0.7), rgba(26, 62, 47, 0.8)), 
+                        url('https://images.unsplash.com/photo-1537047902294-62a40c20a6ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+            margin-top: 80px;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                45deg,
+                rgba(249, 184, 58, 0.1) 0px,
+                rgba(249, 184, 58, 0.1) 2px,
+                transparent 2px,
+                transparent 20px
+            );
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero h2 {
+            font-size: 4.2rem;
+            margin-bottom: 25px;
+            color: var(--yellow);
+            line-height: 1.1;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            max-width: 600px;
+            color: var(--cream);
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 38px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            text-align: center;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-primary {
+            background-color: var(--yellow);
+            color: var(--dark-green);
+            border: 2px solid var(--yellow);
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--yellow);
+            transform: translateY(-5px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--cream);
+            border: 2px solid var(--cream);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--cream);
+            color: var(--dark-green);
+            transform: translateY(-5px);
+        }
+
+        /* Outdoor Elements */
+        .outdoor-decoration {
+            position: absolute;
+            bottom: 30px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            z-index: 2;
+        }
+
+        .outdoor-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--cream);
+            background-color: rgba(26, 62, 47, 0.6);
+            backdrop-filter: blur(5px);
+            padding: 15px 25px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .outdoor-item i {
+            font-size: 1.5rem;
+            color: var(--yellow);
+            margin-bottom: 5px;
+        }
+
+        /* About Section - Taman */
+        .about {
+            background-color: var(--cream);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about:before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(249, 184, 58, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 3.2rem;
+            color: var(--dark-green);
+            position: relative;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .section-title h2 span {
+            color: var(--yellow);
+            font-style: italic;
+        }
+
+        .section-title h2:before, .section-title h2:after {
+            content: '🌿';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+        }
+
+        .section-title h2:before {
+            right: calc(100% + 20px);
+        }
+
+        .section-title h2:after {
+            left: calc(100% + 20px);
+        }
+
+        .section-title p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            color: var(--medium-green);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 80px;
+        }
+
+        .about-image {
+            flex: 1;
+            position: relative;
+        }
+
+        .garden-frame {
+            position: relative;
+            padding: 20px;
+        }
+
+        .garden-frame:before {
+            content: '🍃';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            font-size: 4rem;
+            opacity: 0.3;
+            transform: rotate(-15deg);
+            color: var(--dark-green);
+        }
+
+        .garden-frame:after {
+            content: '🌱';
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            font-size: 4rem;
+            opacity: 0.3;
+            transform: rotate(15deg);
+            color: var(--dark-green);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px var(--leaf-shadow);
+            border: 5px solid var(--white);
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            font-size: 2.3rem;
+            color: var(--dark-green);
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .about-text h3:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--yellow);
+        }
+
+        .about-text p {
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--medium-green);
+        }
+
+        .garden-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .garden-feature {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background-color: var(--pale-green);
+            padding: 15px;
+            border-radius: 12px;
+            border-left: 4px solid var(--yellow);
+        }
+
+        .garden-feature i {
+            font-size: 1.5rem;
+            color: var(--yellow);
+        }
+
+        /* Semi Outdoor Section */
+        .semi-outdoor {
+            background: linear-gradient(135deg, var(--dark-green) 0%, var(--medium-green) 100%);
+            color: var(--cream);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .semi-outdoor:before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: repeating-linear-gradient(
+                transparent,
+                transparent 20px,
+                rgba(249, 184, 58, 0.1) 20px,
+                rgba(249, 184, 58, 0.1) 40px
+            );
+        }
+
+        .outdoor-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .outdoor-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 40px 30px;
+            text-align: center;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        .outdoor-card:hover {
+            transform: translateY(-10px);
+            background-color: rgba(249, 184, 58, 0.1);
+            border-color: var(--yellow);
+        }
+
+        .outdoor-card i {
+            font-size: 2.5rem;
+            color: var(--yellow);
+            margin-bottom: 20px;
+        }
+
+        .outdoor-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--cream);
+        }
+
+        .outdoor-card p {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Menu Section */
+        .menu {
+            background-color: var(--cream);
+            position: relative;
+        }
+
+        .menu-categories {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            background-color: transparent;
+            color: var(--dark-green);
+            border: 2px solid var(--dark-green);
+            padding: 12px 30px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 50px;
+        }
+
+        .category-btn.active, .category-btn:hover {
+            background-color: var(--dark-green);
+            color: var(--yellow);
+            border-color: var(--dark-green);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            background-color: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px var(--leaf-shadow);
+            border: 1px solid rgba(42, 92, 71, 0.1);
+            display: flex;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px var(--leaf-shadow);
+            border-color: var(--yellow);
+        }
+
+        .menu-item-image {
+            width: 40%;
+            overflow: hidden;
+        }
+
+        .menu-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .menu-item:hover .menu-item-image img {
+            transform: scale(1.1);
+        }
+
+        .menu-item-content {
+            width: 60%;
+            padding: 25px;
+            position: relative;
+        }
+
+        .menu-item-badge {
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            background-color: var(--yellow);
+            color: var(--dark-green);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .menu-item-header {
+            margin-bottom: 15px;
+        }
+
+        .menu-item-name {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.5rem;
+            color: var(--dark-green);
+            margin-bottom: 5px;
+        }
+
+        .menu-item-desc {
+            color: var(--medium-green);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .menu-item-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-item-price {
+            color: var(--yellow);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .menu-item-tag {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--dark-green);
+            font-size: 0.9rem;
+        }
+
+        .menu-item-tag i {
+            color: var(--yellow);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: linear-gradient(rgba(26, 62, 47, 0.9), rgba(26, 62, 47, 0.95)), 
+                        url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--cream);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .testimonial-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .testimonial-card img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid var(--yellow);
+            margin-bottom: 20px;
+        }
+
+        .testimonial-card i {
+            color: var(--yellow);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .testimonial-card h4 {
+            color: var(--yellow);
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        /* Gallery */
+        .gallery {
+            background-color: var(--cream);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 50px;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+            border-radius: 15px;
+            border: 3px solid var(--white);
+            box-shadow: 0 10px 20px var(--leaf-shadow);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(to top, rgba(26, 62, 47, 0.9), transparent);
+            color: var(--cream);
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay i {
+            color: var(--yellow);
+            margin-right: 5px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-green);
+            color: var(--cream);
+            padding: 80px 0 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--yellow) 0px,
+                var(--yellow) 10px,
+                transparent 10px,
+                transparent 30px
+            );
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: var(--yellow);
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-section h3:after {
+            content: '🌿';
+            position: absolute;
+            bottom: -5px;
+            right: -30px;
+            font-size: 1.2rem;
+            opacity: 0.7;
+        }
+
+        .footer-section p {
+            margin-bottom: 15px;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .contact-info {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .contact-info i {
+            color: var(--yellow);
+            margin-top: 5px;
+            font-size: 1.2rem;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .social-icons a {
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--yellow);
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .social-icons a:hover {
+            background-color: var(--yellow);
+            color: var(--dark-green);
+            transform: translateY(-5px);
+        }
+
+        .opening-hours {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 4px solid var(--yellow);
+        }
+
+        .opening-hours p {
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .opening-hours p span {
+            color: var(--yellow);
+            font-weight: 600;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .copyright i {
+            color: var(--yellow);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 3.2rem;
+            }
+            
+            .about-content {
+                flex-direction: column;
+                gap: 50px;
+            }
+            
+            .outdoor-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .testimonial-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .section-title h2:before, .section-title h2:after {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .outdoor-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .garden-features {
+                grid-template-columns: 1fr;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .menu-item {
+                flex-direction: column;
+            }
+            
+            .menu-item-image, .menu-item-content {
+                width: 100%;
+            }
+            
+            .menu-item-image {
+                height: 200px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .outdoor-decoration {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Leaf Pattern Background -->
+    <div class="leaf-pattern">
+        <i class="fas fa-leaf"></i>
+        <i class="fas fa-leaf"></i>
+        <i class="fas fa-leaf"></i>
+        <i class="fas fa-leaf"></i>
+        <i class="fas fa-leaf"></i>
+        <i class="fas fa-leaf"></i>
+    </div>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-content">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <img src="logo.jpg" alt="">
+                </div>
+                <div class="logo-text">
+                    <h1>Satu Meja</h1>
+                    <p>Taman Cafe Semi Outdoor</p>
+                </div>
+            </a>
+            
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home" class="active">Beranda</a></li>
+                    <li><a href="#about">Tentang</a></li>
+                    <li><a href="#outdoor">Semi Outdoor</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#contact">Kontak</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <h2>Satu Meja, Seribu Cerita</h2>
+            <p>Nikmati pengalaman bersantap di tengah taman hijau dengan konsep semi outdoor yang asri dan nyaman. Tempat sempurna untuk berbagi cerita di satu meja.</p>
+            <div class="hero-btns">
+                <a href="#menu" class="btn btn-primary">Lihat Menu</a>
+                <a href="#outdoor" class="btn btn-secondary">Jelajahi Taman</a>
+            </div>
+        </div>
+        
+        <div class="outdoor-decoration">
+            <div class="outdoor-item">
+                <i class="fas fa-tree"></i>
+                <span>Taman Asri</span>
+            </div>
+            <div class="outdoor-item">
+                <i class="fas fa-umbrella-beach"></i>
+                <span>Semi Outdoor</span>
+            </div>
+            <div class="outdoor-item">
+                <i class="fas fa-wind"></i>
+                <span>Sejuk & Nyaman</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Tentang <span>Satu Meja</span></h2>
+                <p>Sebuah ruang terbuka hijau di tengah kota, tempat di mana alam dan kuliner bertemu dalam harmoni.</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-image">
+                    <div class="garden-frame">
+                        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Satu Meja Taman Cafe">
+                    </div>
+                </div>
+                
+                <div class="about-text">
+                    <h3>Lebih dari Sekadar Cafe</h3>
+                    <p>Satu Meja lahir dari kerinduan akan ruang hijau yang nyaman untuk berkumpul. Kami menghadirkan konsep semi outdoor yang memadukan keindahan taman dengan kenyamanan ruang modern. Setiap meja ditempatkan di antara pepohonan dan tanaman hijau, menciptakan suasana teduh dan menenangkan.</p>
+                    <p>Kami percaya bahwa momen terbaik terjadi ketika kita duduk bersama di satu meja, berbagi cerita, tawa, dan hidangan lezat. Itulah filosofi yang kami tanamkan di setiap sudut Satu Meja.</p>
+                    
+                    <div class="garden-features">
+                        <div class="garden-feature">
+                            <i class="fas fa-seedling"></i>
+                            <span>Taman Organik</span>
+                        </div>
+                        <div class="garden-feature">
+                            <i class="fas fa-cloud-sun"></i>
+                            <span>Area Semi Outdoor</span>
+                        </div>
+                        <div class="garden-feature">
+                            <i class="fas fa-fan"></i>
+                            <span>Angin Alami</span>
+                        </div>
+                        <div class="garden-feature">
+                            <i class="fas fa-leaf"></i>
+                            <span>Tanaman Hias</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Semi Outdoor Section -->
+    <section id="outdoor" class="semi-outdoor section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2 style="color: var(--yellow);">Konsep Semi Outdoor</h2>
+                <p style="color: rgba(255, 255, 255, 0.9);">Nikmati kesejukan taman tanpa khawatir panas atau hujan</p>
+            </div>
+            
+            <div class="outdoor-grid">
+                <div class="outdoor-card">
+                    <i class="fas fa-tree"></i>
+                    <h3>Teduh</h3>
+                    <p>Pohon-pohon rindang melindungi setiap meja dari terik matahari</p>
+                </div>
+                <div class="outdoor-card">
+                    <i class="fas fa-wind"></i>
+                    <h3>Sejuk</h3>
+                    <p>Sirkulasi udara alami membuat suasana selalu nyaman</p>
+                </div>
+                <div class="outdoor-card">
+                    <i class="fas fa-cloud-rain"></i>
+                    <h3>Antisipasi Hujan</h3>
+                    <p>Atap transparan melindungi dari hujan tanpa menghalangi cahaya</p>
+                </div>
+                <div class="outdoor-card">
+                    <i class="fas fa-flower"></i>
+                    <h3>Taman Vertikal</h3>
+                    <p>Dinding hijau dengan berbagai tanaman hias yang indah</p>
+                </div>
+                <div class="outdoor-card">
+                    <i class="fas fa-sun"></i>
+                    <h3>Cahaya Alami</h3>
+                    <p>Pencahayaan matahari yang cukup di siang hari</p>
+                </div>
+                <div class="outdoor-card">
+                    <i class="fas fa-moon"></i>
+                    <h3>Lampion Taman</h3>
+                    <p>Suasana romantis di malam hari dengan lampion kuning</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Menu <span>Kami</span></h2>
+                <p>Hidangan segar dengan sentuhan rasa dari alam</p>
+            </div>
+            
+            <div class="menu-categories">
+                <button class="category-btn active" data-category="all">Semua</button>
+                <button class="category-btn" data-category="makanan">Makanan</button>
+                <button class="category-btn" data-category="minuman">Minuman</button>
+                <button class="category-btn" data-category="dessert">Dessert</button>
+                <button class="category-btn" data-category="coffee">Coffee</button>
+            </div>
+            
+            <div class="menu-grid">
+                <!-- Makanan -->
+                <div class="menu-item" data-category="makanan">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Nasi Taman">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-badge">Best Seller</div>
+                        <div class="menu-item-header">
+                            <div class="menu-item-name">Nasi Taman</div>
+                            <div class="menu-item-desc">Nasi hangat dengan ayam suwir kemangi, telur dadar, dan sambal hijau</div>
+                        </div>
+                        <div class="menu-item-footer">
+                            <div class="menu-item-price">Rp 45K</div>
+                            <div class="menu-item-tag">
+                                <i class="fas fa-leaf"></i> Fresh
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="menu-item" data-category="makanan">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Sate Lilit">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <div class="menu-item-name">Sate Lilit</div>
+                            <div class="menu-item-desc">Sate lilit ikan tenggiri dengan bumbu rempah, disajikan dengan sambal matah</div>
+                        </div>
+                        <div class="menu-item-footer">
+                            <div class="menu-item-price">Rp 55K</div>
+                            <div class="menu-item-tag">
+                                <i class="fas fa-fire"></i> Grilled
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Minuman -->
+                <div class="menu-item" data-category="minuman">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Lemon Mint Garden">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-badge">Sangat Segar</div>
+                        <div class="menu-item-header">
+                            <div class="menu-item-name">Lemon Mint Garden</div>
+                            <div class="menu-item-desc">Lemon segar dengan daun mint dari kebun, madu dan soda</div>
+                        </div>
+                        <div class="menu-item-footer">
+                            <div class="menu-item-price">Rp 32K</div>
+                            <div class="menu-item-tag">
+                                <i class="fas fa-seedling"></i> Herbal
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="menu-item" data-category="minuman">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jus Alpukat">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <div class="menu-item-name">Jus Alpukat</div>
+                            <div class="menu-item-desc">Alpukat segar dengan susu coklat dan taburan keju</div>
+                        </div>
+                        <div class="menu-item-footer">
+                            <div class="menu-item-price">Rp 28K</div>
+                            <div class="menu-item-tag">
+                                <i class="fas fa-heart"></i> Creamy
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Dessert -->
+                <div class="menu-item" data-category="dessert">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1559620192-032c64bc86af?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Pudding Pandan">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-badge">Signature</div>
+                        <div class="menu-item-header">
+                            <div class="menu-item-name">Pudding Pandan</div>
+                            <div class="menu-item-desc">Pudding pandan dengan santan dan sirup gula aren</div>
+                        </div>
+                        <div class="menu-item-footer">
+                            <div class="menu-item-price">Rp 25K</div>
+                            <div class="menu-item-tag">
+                                <i class="fas fa-candy-cane"></i> Traditional
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Coffee -->
+                <div class="menu-item" data-category="coffee">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Kopi Taman">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <div class="menu-item-name">Kopi Taman</div>
+                            <div class="menu-item-desc">House blend dengan sentuhan kayu manis dan serutan coklat</div>
+                        </div>
+                        <div class="menu-item-footer">
+                            <div class="menu-item-price">Rp 35K</div>
+                            <div class="menu-item-tag">
+                                <i class="fas fa-mug-hot"></i> Hot/Iced
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2 style="color: var(--yellow);">Cerita dari Satu Meja</h2>
+                <p style="color: rgba(255, 255, 255, 0.9);">Apa kata mereka tentang pengalaman di Satu Meja</p>
+            </div>
+            
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"Suasananya bener-bener sejuk dan adem, bikin betah berjam-jam. Makanannya enak dan penyajiannya cantik. Jadi tempat favorit baru buat nongkrong!"</p>
+                    <h4>Sarah Wijaya</h4>
+                    <p style="color: var(--yellow);">Pengunjung Setia</p>
+                </div>
+                
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"Konsep semi outdoor-nya beneran nyaman, nggak panas dan nggak gerah. Tanaman-tanamannya bikin rileks. Kopi Tamannya recommended banget!"</p>
+                    <h4>Dimas Pratama</h4>
+                    <p style="color: var(--yellow);">Coffee Enthusiast</p>
+                </div>
+                
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"Tempatnya aesthetic banget buat foto-foto. Pelayanan ramah, harganya juga terjangkau. Cocok buat kerja atau sekadar bersantai."</p>
+                    <h4>Nadia Anjani</h4>
+                    <p style="color: var(--yellow);">Content Creator</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="gallery section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Sudut <span>Satu Meja</span></h2>
+                <p>Setiap sudut menyimpan keindahan yang berbeda</p>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Taman Satu Meja">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-tree"></i> Taman Depan
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Area Semi Outdoor">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-umbrella-beach"></i> Semi Outdoor
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Meja Taman">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-chair"></i> Satu Meja
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1537047902294-62a40c20a6ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Cahaya Matahari">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-sun"></i> Cahaya Alami
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Satu Meja</h3>
+                    <p>Taman cafe semi outdoor dengan konsep hijau yang asri. Tempat di mana alam dan kuliner bertemu dalam harmoni.</p>
+                    
+                    <div class="contact-info">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <p><strong>Lokasi:</strong></p>
+                            <p>Jl. Taman Hijau No. 45<br>Jakarta Selatan</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-info">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <p><strong>Reservasi:</strong></p>
+                            <p>(021) 1234-5678</p>
+                        </div>
+                    </div>
+                    
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Jam Buka</h3>
+                    <div class="opening-hours">
+                        <p>Senin - Jumat <span>08:00 - 22:00</span></p>
+                        <p>Sabtu <span>07:00 - 23:00</span></p>
+                        <p>Minggu <span>07:00 - 22:00</span></p>
+                        <p style="margin-top: 20px; font-style: italic;">*Area semi outdoor buka setiap hari</p>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Janji Hijau</h3>
+                    <p>Kami berkomitmen untuk menjaga kelestarian taman dan lingkungan. Setiap tanaman dirawat dengan cinta, setiap hidangan disiapkan dengan bahan-bahan segar dari petani lokal.</p>
+                    <p style="margin-top: 20px; color: var(--yellow);">#SatuMejaSeribuCerita</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Satu Meja - Taman Cafe Semi Outdoor</p>
+                <i class="fas fa-leaf"></i>
+                <p>All rights reserved</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling untuk navigasi
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('nav a, .btn');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (this.getAttribute('href').startsWith('#')) {
+                        e.preventDefault();
+                        
+                        // Update active nav link
+                        if (this.parentElement && this.parentElement.classList.contains('nav-links')) {
+                            document.querySelectorAll('nav a').forEach(item => item.classList.remove('active'));
+                            this.classList.add('active');
+                        }
+                        
+                        // Scroll ke section yang dituju
+                        const targetId = this.getAttribute('href');
+                        const targetSection = document.querySelector(targetId);
+                        
+                        if (targetSection) {
+                            window.scrollTo({
+                                top: targetSection.offsetTop - 80,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+            
+            // Menu category filtering
+            const categoryBtns = document.querySelectorAll('.category-btn');
+            const menuItems = document.querySelectorAll('.menu-item');
+            
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    categoryBtns.forEach(b => b.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    const category = this.getAttribute('data-category');
+                    
+                    // Show/hide menu items based on category
+                    menuItems.forEach(item => {
+                        if (category === 'all' || item.getAttribute('data-category') === category) {
+                            item.style.display = 'flex';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // Highlight nav link berdasarkan posisi scroll
+            window.addEventListener('scroll', function() {
+                const sections = document.querySelectorAll('section[id]');
+                const navLinks = document.querySelectorAll('nav a');
+                
+                let current = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    
+                    if (pageYOffset >= sectionTop - 150) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
